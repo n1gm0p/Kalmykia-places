@@ -114,7 +114,6 @@ app.post('/api/contact', formLimiter, (req, res) => {
   }
 });
 
-
 app.use(express.static(path.join(__dirname, '../dist')));
 
 app.get('*', (req, res) => {
