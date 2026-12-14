@@ -6,7 +6,6 @@ const dotenv = require('dotenv');
 const path = require('path');
 const fs = require('fs');
 const Database = require('better-sqlite3');
-const path = require('path');
 
 dotenv.config();
 
