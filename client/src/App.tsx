@@ -33,9 +33,7 @@ function readFavoritesFromStorage(): number[] {
     if (Array.isArray(parsed) && parsed.every((x) => typeof x === 'number')) {
       return parsed;
     }
-  } catch {
-    /* ignore */
-  }
+  } catch {}
   return [];
 }
 
@@ -511,7 +509,6 @@ export default function App() {
     return prefersDark ? 'dark' : 'light';
   });
   const [activeTab, setActiveTab] = useState<PlacesTab>('all');
-  /** Чтение из localStorage в инициализаторе — иначе первый save из useEffect затирает данные до hydrate */
   const [favorites, setFavorites] = useState<number[]>(readFavoritesFromStorage);
   const [selectedPlace, setSelectedPlace] = useState<PlaceItem | null>(null);
   const [contact, setContact] = useState({ name: '', email: '', message: '' });
@@ -577,7 +574,7 @@ export default function App() {
           setContactError(serverMsg);
         } else if (!err.response) {
           setContactError(
-            'Сервер не отвечает. Запустите API: в папке server выполните npm start (порт 4000) и откройте сайт с localhost.',
+            'Не удалось связаться с сервером. Попробуйте позже.',
           );
         } else {
           setContactError('Не удалось отправить форму. Попробуйте позже.');

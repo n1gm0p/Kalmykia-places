@@ -31,8 +31,6 @@ function isDevLocalOrigin(origin) {
   }
 }
 
-// Файл БД: по умолчанию server/database.db (рядом с package.json сервера).
-// Можно переопределить: SQLITE_PATH=./data/app.db в .env
 const dbFile = process.env.SQLITE_PATH
   ? path.resolve(process.cwd(), process.env.SQLITE_PATH)
   : path.join(__dirname, '..', 'database.db');
@@ -117,15 +115,12 @@ app.post('/api/contact', formLimiter, (req, res) => {
 });
 
 
-// Раздача файлов сайта (React)
 app.use(express.static(path.join(__dirname, '../dist')));
 
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '../dist/index.html'));
 });
 app.listen(PORT, () => {
-  // eslint-disable-next-line no-console
   console.log(`API listening on http://localhost:${PORT}`);
-  // eslint-disable-next-line no-console
   console.log('SQLite database file:', dbFile);
 });
