@@ -464,7 +464,7 @@ function PlacesPage({
         <section className="section" id="places">
           <h2 className="section-title">Места</h2>
           <p className="section-subtitle">
-            Вкладки и карточки ниже полностью задаются в коде и не хранятся в базе данных.
+            Подборка главных локаций Элисты и Калмыкии - фильтруйте по категориям и сохраняйте понравившиеся места в избранное.
           </p>
           <div className="catalog-tabs">
             {TABS.map((tab) => (
